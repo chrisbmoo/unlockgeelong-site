@@ -18,3 +18,43 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 });
+
+// Contact form (sends via Web3Forms without leaving the page)
+document.addEventListener('DOMContentLoaded', function () {
+  var form = document.getElementById('contactForm');
+  var status = document.getElementById('formStatus');
+  if (!form || !status) return;
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    button.textContent = 'Sending...';
+    status.className = 'form-status';
+    status.textContent = '';
+
+    fetch(form.action, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: new FormData(form)
+    })
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        if (data.success) {
+          form.reset();
+          status.className = 'form-status is-success';
+          status.textContent = 'Thanks! Your message has been sent.';
+        } else {
+          throw new Error(data.message || 'Send failed');
+        }
+      })
+      .catch(function () {
+        status.className = 'form-status is-error';
+        status.textContent = 'Sorry, something went wrong. Please try again in a moment.';
+      })
+      .finally(function () {
+        button.disabled = false;
+        button.textContent = 'Send message';
+      });
+  });
+});

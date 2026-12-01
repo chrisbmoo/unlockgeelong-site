@@ -154,7 +154,36 @@
         <a class="btn btn-primary" href="https://www.change.org/p/acquire-market-square-for-public-use-and-revitalize-geelong-s-cbd" target="_blank" rel="noopener">Sign the Petition</a>
         <a class="btn btn-outline" href="https://www.committeeforgeelong.com.au/post/committee-for-geelong-unveils-vision-for-market-square-transformation" target="_blank" rel="noopener">See the Full Vision</a>
       </div>
-      <p class="email-link">Got questions, or want to offer support directly? <a href="mailto:info@fixmarketsquare.com.au?subject=Supporting%20Fix%20Market%20Square">Email us</a></p>
+      <div class="contact-box">
+        <h3>Got questions, or want to offer support directly?</h3>
+        <p>Send us a message and we'll get back to you.</p>
+        <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="5a5d0d3f-85df-4fd6-a9f1-7001bbc77a3c">
+          <input type="hidden" name="subject" value="New message from unlockgeelong.com">
+          <input type="hidden" name="from_name" value="Fix Market Square website">
+          <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off">
+          <div class="form-row">
+            <label>
+              <span>Name</span>
+              <input type="text" name="name" required autocomplete="name">
+            </label>
+            <label>
+              <span>Email</span>
+              <input type="email" name="email" required autocomplete="email">
+            </label>
+          </div>
+          <label>
+            <span>Phone <em>(optional)</em></span>
+            <input type="tel" name="phone" autocomplete="tel">
+          </label>
+          <label>
+            <span>Message</span>
+            <textarea name="message" rows="5" required></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary">Send message</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
     </div>
   </section>
 
