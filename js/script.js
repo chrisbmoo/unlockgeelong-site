@@ -33,6 +33,16 @@ document.addEventListener('DOMContentLoaded', function () {
     status.className = 'form-status';
     status.textContent = '';
 
+    // Extra recipients: each has its own Web3Forms access key (free plan = one email per key).
+    var extraKeys = (form.getAttribute('data-extra-keys') || '')
+      .split(',').map(function (k) { return k.trim(); }).filter(Boolean);
+    extraKeys.forEach(function (key) {
+      var copy = new FormData(form);
+      copy.set('access_key', key);
+      fetch(form.action, { method: 'POST', headers: { 'Accept': 'application/json' }, body: copy })
+        .catch(function () { /* a failed copy shouldn't block the main send */ });
+    });
+
     fetch(form.action, {
       method: 'POST',
       headers: { 'Accept': 'application/json' },
